@@ -1,0 +1,39 @@
+The database contains four tables, organized as follows:
+
+*** terrs
+|key|description|
+|---+-----------|
+|id|id assigned when entry created|
+|name|string containing a readable unique identification|
+|region|string containing a region identifier|
+|datecomp|date indicating when this terr was last completed|
+|notes|string containing any notes|
+|history|text containing a serialized array of any check-ins/check-outs|
+
+*** terrins
+|key|description|
+|---+-----------|
+|id|id assigned when entry created|
+|terrid|integer containing the id of the terr that this entry is attached to|
+
+*** terrouts
+|key|description|
+|---+-----------|
+|id|id assigned when entry created|
+|terrid|integer containing the id of the terr that this entry is attached to|
+|publisher|string containing which publisher took out a territory|
+|dateout|date indicating when the territory was taken out|
+|datedue|date indicating when the territory is due|
+
+*** dncs
+Note: Other than id, terrid, and date the other values only indicate what is likely to be contained, but can be used for other purposes (Ex: An entry may not include a number, street, publisher, or any notes if the dnc is a note about not doing businesses)
+|key|description|
+|---+-----------|
+|id|id assigned when entry created|
+|terrid|integer containing the id of the terr that this entry is attached to|
+|number|string likely containing the house number of this entry|
+|street|string likely containing the street this entry is located on|
+|name|string likely containing the name of a householder|
+|publisher|string likely containing the name of a publisher|
+|date|date containing the date attached to this record|
+|notes|string containing any notes for this entry|
