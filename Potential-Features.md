@@ -4,7 +4,6 @@ This page acts as a to-do list with a list of things that may potentially be don
 * DNC Card layout info put into a CSS file
 * DNC Database search
 * History Editor
-* Export worksheet
 * Make it pretty
 * Readme/Guide
 * Code cleanup
