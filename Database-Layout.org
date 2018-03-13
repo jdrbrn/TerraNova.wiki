@@ -26,7 +26,7 @@ The database contains four tables, organized as follows:
 |datedue|date indicating when the territory is due|
 
 *** dncs
-Note: Only id and terrid are required values. Other than id, terrid, and date the keys for other values are only suggestions, and may easily be re-purposed(Ex: An entry may not include a number, street, publisher, or any notes if the dnc is a note about not doing businesses with the name field saying "Businesses")
+Note: Only id and terrid are required values, other keys can have nil values. Other than id, terrid, and date the keys for other values are only suggestions, and may easily be re-purposed(Ex: An entry may not include a number, street, publisher, or any notes if the dnc is a note about not doing businesses with the name field saying "Businesses")
 |key|description|
 |---+-----------|
 |id|id assigned when entry created|
@@ -35,5 +35,5 @@ Note: Only id and terrid are required values. Other than id, terrid, and date th
 |street|string likely containing the street this entry is located on|
 |name|string likely containing the name of a householder|
 |publisher|string likely containing the name of a publisher|
-|date|date containing the date attached to this record|
+|date|time likely containing the date attached to this record|
 |notes|string containing any notes for this entry|
