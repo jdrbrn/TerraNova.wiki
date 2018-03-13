@@ -6,7 +6,7 @@ The database contains four tables, organized as follows:
 |id|id assigned when entry created|
 |name|string containing a readable unique identification|
 |region|string containing a region identifier|
-|datecomp|date indicating when this terr was last completed|
+|datecomp|time indicating when this terr was last completed|
 |notes|string containing any notes|
 |history|text containing a serialized array of any check-ins/check-outs|
 
@@ -22,8 +22,8 @@ The database contains four tables, organized as follows:
 |id|id assigned when entry created|
 |terrid|integer containing the id of the terr that this entry is attached to|
 |publisher|string containing which publisher took out a territory|
-|dateout|date indicating when the territory was taken out|
-|datedue|date indicating when the territory is due|
+|dateout|time indicating when the territory was taken out|
+|datedue|time indicating when the territory is due|
 
 *** dncs
 Note: Only id and terrid are required values, other keys can have nil values. Other than id, terrid, and date the keys for other values are only suggestions, and may easily be re-purposed(Ex: An entry may not include a number, street, publisher, or any notes if the dnc is a note about not doing businesses with the name field saying "Businesses")
