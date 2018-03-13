@@ -26,7 +26,7 @@ The database contains four tables, organized as follows:
 |datedue|date indicating when the territory is due|
 
 *** dncs
-Note: Other than id, terrid, and date the other values only indicate what is likely to be contained, but can be used for other purposes (Ex: An entry may not include a number, street, publisher, or any notes if the dnc is a note about not doing businesses)
+Note: Only id and terrid are required values. Other than id, terrid, and date the keys for other values are only suggestions, and may easily be re-purposed(Ex: An entry may not include a number, street, publisher, or any notes if the dnc is a note about not doing businesses with the name field saying "Businesses")
 |key|description|
 |---+-----------|
 |id|id assigned when entry created|
