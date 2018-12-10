@@ -1,0 +1,43 @@
+Configuration file keys and explanation/examples:
+
+|key|description|
+|---+-----------|
+|TerraNovaVersion|Version of TerraNova that generated the config file|
+|timezone|Timezone for use in determining dates - See [[https://api.rubyonrails.org/classes/ActiveSupport/TimeZone.html][here]] for zones|
+|name|Congregation display name|
+|enableMultiserver|boolean for enabling/disabling multi-server support (see below for example)|
+|multiserverList|Contains arrays of server info, for more information see example below|
+|enableHTTPAuth|boolean for enabling/disabling basic HTTP Authentication|
+|HTTPAuth|Hash containing the login information for HTTP Authentication|
+|systemCSS|CSS configuration (see below)|
+|dncCSS|CSS configuration for DNCs (see below)|
+
+*** multiserverList
+#+BEGIN_EXAMPLE
+[
+  "Display Name",
+  "Link"
+]
+#+END_EXAMPLE
+
+*** systemCSS
+|key|description|
+|---+-----------|
+|bodyBG|Hex value for body background|
+|terrWarn|Hex value for indicator on territories that will be overdue soon|
+|terrLate|Hex value for indicator on territories that are overdue|
+|toolbarBG|Hex value for background of the toolbar|
+|thBG|Hex value for table header background|
+|tdBG|Hex value for table row backgrounds|
+
+*** Example for name, multiserver, and systemCSS
+[[https://i.imgur.com/jPTXdbW.png]]
+
+*** dncCSS
+|key|description|
+|---+-----------|
+|dncCardWidth|Width of the DNC card for printing|
+|specialDNC|Color to indicate a DNC as being another territory|
+
+*** dncCSS example
+[[https://i.imgur.com/ewjpxVF.png]]
