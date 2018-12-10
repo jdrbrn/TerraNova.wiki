@@ -16,7 +16,7 @@ Configuration file keys and explanation/examples:
 #+BEGIN_EXAMPLE
 [
   "Display Name",
-  "Link"
+  "URL"
 ]
 #+END_EXAMPLE
 
