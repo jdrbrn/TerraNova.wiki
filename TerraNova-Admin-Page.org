@@ -1,0 +1,21 @@
+*** Admin Page w/ Key
+[[https://i.imgur.com/s3anHQF.png]]
+
+1. Update Section - Only shows if an update is detected
+
+   a. Version number of update - Click to go to changelog
+
+   b. Update Button - Click to trigger update on next restart 
+2. Configuration Section
+   a. Downloads Configuration - Downloads the currently loaded configuration
+
+   b. Save Configuration - Saves any changes made to the configuration. These will be loaded on the next restart. See [[https://github.com/jdrbrn/TerraNova/wiki/TerraNova-Configuration-(File)-Options][TerraNova Configuration (File) Options]] for details on each setting
+
+   c. Upload Configuration - After choosing a file this will upload a configuration to replace the current one on next restart.
+
+   d. Reset Configuration - Will delete the configuration and reset to defaults on next restart.
+3. Database Section
+   a. Downloads Database - Downloads the currently loaded database
+
+   b. Upload Database - After choosing a file this will upload a database to replace the current one on next restart.
+4. Restart TerraNova - Press Button to trigger a restart. Only tested working with Phusion Passenger. In Development Mode this will pop an alert saying to restart manually.
