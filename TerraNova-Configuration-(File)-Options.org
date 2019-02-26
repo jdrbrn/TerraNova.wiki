@@ -9,6 +9,8 @@ Configuration file keys and explanation/examples:
 |multiserverList|Contains arrays of server info, for more information see example below|
 |enableHTTPAuth|boolean for enabling/disabling basic HTTP Authentication|
 |HTTPAuth|Hash containing the login information for HTTP Authentication|
+|enableAdminHTTPAuth|boolean for enabling/disabling basic HTTP Authentication for admin page|
+|adminHTTPAuth|Hash containing the login information for HTTP Authentication for admin page|
 |systemCSS|CSS configuration (see below)|
 |dncCSS|CSS configuration for DNCs (see below)|
 
