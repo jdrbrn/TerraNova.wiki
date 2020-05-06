@@ -57,7 +57,7 @@ Configuration file keys and explanation/examples:
 |---+-----------|
 |headers|An array containing the headers for the table|
 |cells|An array containing the cells used for the body of the table|
-These arrays contain can contain many objects with one of the following keys
+Each object contained in the headers or cells array generates an individual cell. These objects should contain keys paired with an array (see below for more information). The key "body" is reserved for the body of the cell, any other keys will generate an HTML property with the key's name.
 |key|description|
 |---+-----------|
 |html|The HTML to use for the contents|
