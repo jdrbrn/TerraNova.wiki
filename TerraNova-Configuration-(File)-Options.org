@@ -13,8 +13,9 @@ Configuration file keys and explanation/examples:
 |adminHTTPAuth|Hash containing the login information for HTTP Authentication for admin page|
 |systemCSS|CSS configuration (see below)|
 |dncCSS|CSS configuration for DNCs (see below)|
+|reportPrintLayout|layouts for tables on the printable worksheet (see below)|
 
-*** multiserverList
+** multiserverList
 #+BEGIN_EXAMPLE
 [
   "Display Name",
@@ -22,7 +23,7 @@ Configuration file keys and explanation/examples:
 ]
 #+END_EXAMPLE
 
-*** systemCSS
+** systemCSS
 |key|description|
 |---+-----------|
 |bodyBG|Hex value for body background|
@@ -35,7 +36,7 @@ Configuration file keys and explanation/examples:
 *** Example for name, multiserver, and systemCSS
 [[https://i.imgur.com/jPTXdbW.png]]
 
-*** dncCSS
+** dncCSS
 |key|description|
 |---+-----------|
 |dncCardWidth|Width of the DNC card for printing|
@@ -43,3 +44,40 @@ Configuration file keys and explanation/examples:
 
 *** dncCSS example
 [[https://i.imgur.com/ewjpxVF.png]]
+
+** reportPrintLayout
+|key|description|
+|---+-----------|
+|terrout|Table for checked out territories|
+|terrin|Table for check in territories|
+|terr|Table for other territories|
+
+*** Table Formatting Information
+|key|description|
+|---+-----------|
+|headers|An array containing the headers for the table|
+|cells|An array containing the cells used for the body of the table|
+These arrays contain can contain many objects with one of the following keys
+|key|description|
+|---+-----------|
+|html|The HTML to use for the contents|
+|function|A function to call to generate the contents|
+Additionally each cell can contain a "class" object that contains a "html" or "function" key to set the HTML class of the cell
+|class|An object that sets the HTML class of the cell via an "html" key or "function" key|
+*** Functions available for use in table formatting
+Note: The are currently no functions that support being used in a header, instead a blank cell will  be created as they all act on a territory object
+
+*For all territories:*
+|function|description|
+|--------+-----------|
+|getID|Returns the internal ID for the terr associated with the territory|
+|deadlineCSS|Returns a string of "late", "warn", or "normal" based on the due date of the territory|
+|fullname|Returns the combined name + region of a territory|
+|datecomp|Returns the last completion date of a territory|
+
+*For Checked Out Territories:*
+|function|description|
+|--------+-----------|
+|publisher|Returns the publisher who checked out the territory|
+|dateout|Returns the date the territory was checked out|
+|datedue|Returns the date the territory is due|
