@@ -1,3 +1,5 @@
+** Notice: 3.0 has a changed layout, but documentation still applies in concept
+
 *** Admin Page w/ Key
 [[https://i.imgur.com/s3anHQF.png]]
 
