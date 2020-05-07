@@ -62,8 +62,8 @@ Each object contained in the headers or cells array generates an individual cell
 Each array should contain objects that have a single key/value pair within them. Each key should be one of the following types:
 |key|description|
 |---+-----------|
-|html|The HTML to use for the contents|
 |function|A function to call to generate the contents|
+|html|The HTML to use for the contents|
 
 *** Functions available for use in table formatting
 Note: The are currently no functions that support being used in a header, instead a blank cell will  be created as they all act on a territory object
