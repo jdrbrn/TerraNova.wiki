@@ -73,7 +73,7 @@ Note: The are currently no functions that support being used in a header, instea
 |--------+-----------|
 |datecomp|Returns the last completion date of a territory|
 |deadlineCSS|Returns a string of "late", "warn", or "normal" based on the due date of the territory|
-|fullname|Returns the combined name + region of a territory|
+|fullname|Returns the name and region of a territory seperated by a <br>|
 |name|Returns the name of the territory|
 |region|Returns the region of the territory|
 
