@@ -71,13 +71,16 @@ Note: The are currently no functions that support being used in a header, instea
 *For all territories:*
 |function|description|
 |--------+-----------|
+|datecomp|Returns the last completion date of a territory|
 |deadlineCSS|Returns a string of "late", "warn", or "normal" based on the due date of the territory|
 |fullname|Returns the combined name + region of a territory|
-|datecomp|Returns the last completion date of a territory|
+|name|Returns the name of the territory|
+|region|Returns the region of the territory|
+
 
 *For Checked Out Territories:*
 |function|description|
 |--------+-----------|
-|publisher|Returns the publisher who checked out the territory|
-|dateout|Returns the date the territory was checked out|
 |datedue|Returns the date the territory is due|
+|dateout|Returns the date the territory was checked out|
+|publisher|Returns the publisher who checked out the territory|
