@@ -10,7 +10,7 @@ Each table can have the following keys:
 ** extends
 This key imports another table, with the headers/cells of this table extending that one. It should contain the following keys:
 |---+-----------|
-|page|The page container that includes the table to extend (such as reportPrint)|
+|container|The container that includes the table to extend (such as reportPrint)|
 |table|The name of the table to extend|
 
 ** headers + cells
