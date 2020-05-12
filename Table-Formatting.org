@@ -7,15 +7,15 @@ Each table can have the following keys:
 |cells|An array containing the cells used for the body of the table|
 
 ** headers + cells
-Each object contained in the headers or cells array generates an individual cell. These objects should contain keys paired with an array (see below for more information). Keys behave as follows
+These keys work to generate the headers or cells in the row. Each object contained in the headers or cells array generates an individual cell, and are processed in the order written. These objects should contain keys paired with an array (see below for more information). Keys behave as follows
 |key|description|
 |---+-----------|
-|extends|A hash referencing another table|
+|includes|A hash that references other tables|
 |body|An array that works to populate the cell's data|
 |Other Keys|Any other key will create an HTML attribute for the cell with the key's name. It should be an array formatted like body|
 
-*** extends
-This key imports another table, with the headers/cells of this table extending that one. It should contain the following keys:
+*** includes
+This hash imports the headers or cells from another table. The containing object should not include any other key/array pairs. It should contain the following key/value pairs:
 |---+-----------|
 |container|The container that includes the table to extend (such as reportPrint)|
 |table|The name of the table to extend|
