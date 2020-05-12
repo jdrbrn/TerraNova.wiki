@@ -45,7 +45,7 @@ Configuration file keys and explanation/examples:
 *** dncCSS example
 [[https://i.imgur.com/ewjpxVF.png]]
 
-** reportPrintLayout
+** reportPrint
 |key|description|
 |---+-----------|
 |terrout|Table for checked out territories|
