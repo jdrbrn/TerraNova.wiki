@@ -13,7 +13,7 @@ Configuration file keys and explanation/examples:
 |adminHTTPAuth|Hash containing the login information for HTTP Authentication for admin page|
 |systemCSS|CSS configuration (see below)|
 |dncCSS|CSS configuration for DNCs (see below)|
-|reportPrintLayout|layouts for tables on the printable worksheet (see below)|
+|reportPrintLayout|A table layout container for report/print.html (see below)|
 
 ** multiserverList
 #+BEGIN_EXAMPLE
