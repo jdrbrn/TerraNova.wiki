@@ -51,36 +51,3 @@ Configuration file keys and explanation/examples:
 |terrout|Table for checked out territories|
 |terrin|Table for check in territories|
 |terr|Table for other territories|
-
-*** Table Formatting Information
-|key|description|
-|---+-----------|
-|headers|An array containing the headers for the table|
-|cells|An array containing the cells used for the body of the table|
-Each object contained in the headers or cells array generates an individual cell. These objects should contain keys paired with an array (see below for more information). The key "body" is reserved for the body of the cell, any other keys will generate an HTML property with the key's name.
-
-Each array should contain objects that have a single key/value pair within them. Each key should be one of the following types:
-|key|description|
-|---+-----------|
-|function|A function to call to generate the contents|
-|html|The HTML to use for the contents|
-
-*** Functions available for use in table formatting
-Note: The are currently no functions that support being used in a header, instead a blank cell will  be created as they all act on a territory object
-
-*For all territories:*
-|function|description|
-|--------+-----------|
-|datecomp|Returns the last completion date of a territory|
-|deadlineCSS|Returns a string of "late", "warn", or "normal" based on the due date of the territory|
-|fullname|Returns the name and region of a territory seperated by a <br>|
-|name|Returns the name of the territory|
-|region|Returns the region of the territory|
-
-
-*For Checked Out Territories:*
-|function|description|
-|--------+-----------|
-|datedue|Returns the date the territory is due|
-|dateout|Returns the date the territory was checked out|
-|publisher|Returns the publisher who checked out the territory|
