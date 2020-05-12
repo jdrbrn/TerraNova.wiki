@@ -3,19 +3,25 @@ Table Format Explanation:
 Each table can have the following keys:
 |key|description|
 |---+-----------|
-|extends|A hash referencing another table|
 |headers|An array containing the headers for the table|
 |cells|An array containing the cells used for the body of the table|
 
-** extends
+** headers + cells
+Each object contained in the headers or cells array generates an individual cell. These objects should contain keys paired with an array (see below for more information). Keys behave as follows
+|key|description|
+|---+-----------|
+|extends|A hash referencing another table|
+|body|An array that works to populate the cell's data|
+|Other Keys|Any other key will create an HTML attribute for the cell with the key's name. It should be an array formatted like body|
+
+*** extends
 This key imports another table, with the headers/cells of this table extending that one. It should contain the following keys:
 |---+-----------|
 |container|The container that includes the table to extend (such as reportPrint)|
 |table|The name of the table to extend|
 
-** headers + cells
-Each object contained in the headers or cells array generates an individual cell. These objects should contain keys paired with an array (see below for more information). The key "body" is reserved for the body of the cell, any other keys will generate an HTML property with the key's name.
 
+*** body
 Each array should contain objects that have a single key/value pair within them. Each key should be one of the following types:
 |key|description|
 |---+-----------|
