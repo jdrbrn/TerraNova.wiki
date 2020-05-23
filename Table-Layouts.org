@@ -109,3 +109,36 @@ These functions can be run on any DNC
 |dncStreet|Outputs the street|
 |dncPublisher|Outputs the publisher|
 |dncNotes|Outputs the notes|
+
+* Required tables
+Some tables are needed for TerraNova to work. They do not need to be in a specific layout file, but need to exist and have the file be set in the configuration. Each table should have headers and cells. The tables are as follows as described by the configuration key used to refer to the layout file
+
+**reportPrintLayout
+Used to generate the printable worksheet
+|Table|Descirption|
+|--------|-----------|
+|terrout|Used for checked out territories|
+|terrin|Used for checked in territories|
+|terr|Used for any other territories|
+
+**reportIndexLayout
+Used to generate the tables on the index page
+|Table|Descirption|
+|--------|-----------|
+|terrout|Used for checked out territories|
+|terrin|Used for checked in territories|
+|terr|Used for any other territories|
+
+** dncPrintLayout
+Used in the generation of the printable DNC cards
+|Table|Descirption|
+|--------|-----------|
+|dnc|Used to output any DNCs|
+|dncBlank|Used to blank DNCs for writing in|
+
+** showLayout
+Used when showing details of a territory, either individually or within the details pane of the index page
+|Table|Descirption|
+|--------|-----------|
+|terrout|Used to show information specific for checked out territories|
+|dnc|Used to show the DNCs of any territory|
