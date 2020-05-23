@@ -1,49 +1,111 @@
-Table Format Explanation:
+* Overview
 
-Each table can have the following keys:
-|key|description|
-|---+-----------|
-|headers|An array containing the headers for the table|
-|cells|An array containing the cells used for the body of the table|
+Table layouts are stored in xml files under config/user/layouts. The name of each layout is the filename without the .xml extension. Each layout file can contain many tables. A sample table is as follows:
+#+BEGIN_EXAMPLE
+<tableName>
+    <header>
+        <body>
+            <html>HTML GOES HERE</html>
+        </body>
+    </header>
+    <cell>
+        <class>
+            <function>functionName</function>
+        </class>
+        <body>
+            <function>function2</function>
+        </body>
+    </cell>
+</tableName>
+#+END_EXAMPLE
 
-** headers + cells
-These keys work to generate the headers or cells in the row. Each object contained in the headers or cells array generates an individual cell, and are processed in the order written. These objects should contain keys paired with an array (see below for more information). Keys behave as follows
-|key|description|
-|---+-----------|
-|includes|A hash that references other tables|
-|body|An array that works to populate the cell's data|
-|Other Keys|Any other key will create an HTML attribute for the cell with the key's name. It should be an array formatted like body|
+Each table opens/closes with a tag giving the tables name. Each table can contain main header tags or cell tags that are read in order when being processed.
 
-*** includes
-This hash imports the headers or cells from another table. The containing object should not include any other key/array pairs. It should contain the following key/value pairs:
-|---+-----------|
-|container|The container that includes the table to extend (such as reportPrint)|
-|table|The name of the table to extend|
+* Header/Cell
+
+Each header or cell tag generates one header/cell of the table. Each object should contain tags described as follows:
+** includes
+An includes tag imports the headers or cells from another table provided in the format layout/table
+
+For example:
+#+BEGIN_EXAMPLE
+<includes>tableTemplates/terrFullname</includes>
+#+END_EXAMPLE
+imports the terrFullname table from the tableTemplates layout
+
+** body
+A body tag describes the contents of the header/cell and can contain html or function tags
+
+For example:
+#+BEGIN_EXAMPLE
+<body>
+    <function>territoryFullname</function>
+</body>
+#+END_EXAMPLE
+
+** Other
+Any other tags will create an HTML attribute with the tags name for the header/cell with the attribute being set to the contents of the tag
+
+For example:
+#+BEGIN_EXAMPLE
+<class>
+    <function>territoryDeadlineCSS</function>
+</body>
+#+END_EXAMPLE
+sets the class of the header/cell to the result of the territoryDeadlineCSS function
+
+* HTML Tags
+An html tag contains raw html that will be inserted into the body/attribute
+For example:
+#+BEGIN_EXAMPLE
+<class>
+    <html>pubEntry</html>
+</body>
+#+END_EXAMPLE
+sets the class of the header/cell to "pubEntry"
+
+* Function Tags
+Function tags contain strings describing preset functions that will be run on table generation. Some examples were included above. Currently all defined functions only work within a cell not a header as they need an object passed to them which is not done when creating headers
+
+** Territory Functions
+*** General functions
+These functions can be run on any territory
+|Function|Descirption|
+|--------|-----------|
+|territoryFullname|Outputs the name and region of the territory on two lines|
+|territoryDatecomp|Outputs the date the territory was last completed in mm/dd/yy format|
+|territoryName|Outputs the name of the territory|
+|territoryRegion|Outputs the region of the territory|
+|territoryNotes|Outputs the notes of the territory|
+|territoryCheckin|Outputs a link to check in the territory|
+|territoryCheckout|Outputs a link to check out the territory|
+
+*** Specialized General
+These functions can be run on any territory but only within certain layouts
+
+reportIndexLayout:
+|Function|Descirption|
+|--------|-----------|
+|territoryViewdetails|Outputs a link to open the territory in the details view of the index page|
+
+*** Terrout functions
+These functions can only be run on terrout objects
+|Function|Descirption|
+|--------|-----------|
+|terroutPublisher|Outputs the publisher the territory is checked out to|
+|terroutDateout|Outputs the date the territory was checked out in mm/dd/yy format|
+|terroutDatedue|Outputs the date the territory is due in mm/dd/yy format|
 
 
-*** body
-Each array should contain objects that have a single key/value pair within them. Each key should be one of the following types:
-|key|description|
-|---+-----------|
-|function|A function to call to generate the contents|
-|html|The HTML to use for the contents|
-
-*** Functions available for use in table formatting
-Note: The are currently no functions that support being used in a header, instead a blank cell will  be created as they all act on a territory object
-
-*For all territories:*
-|function|description|
-|--------+-----------|
-|datecomp|Returns the last completion date of a territory|
-|deadlineCSS|Returns a string of "late", "warn", or "normal" based on the due date of the territory|
-|fullname|Returns the name and region of a territory seperated by a <br>|
-|name|Returns the name of the territory|
-|region|Returns the region of the territory|
-
-
-*For Checked Out Territories:*
-|function|description|
-|--------+-----------|
-|datedue|Returns the date the territory is due|
-|dateout|Returns the date the territory was checked out|
-|publisher|Returns the publisher who checked out the territory|
+** DNC Functions
+*** General Functions
+These functions can be run on any DNC
+|Function|Descirption|
+|--------|-----------|
+|dncDate|Outputs the date of the DNC in mm/dd/yy format|
+|dncName|Outputs the name of the DNC|
+|dncAddress|Outputs the combined house/building number and street|
+|dncNumber|Outputs the house/bulding number|
+|dncStreet|Outputs the street|
+|dncPublisher|Outputs the publisher|
+|dncNotes|Outputs the notes|
