@@ -14,12 +14,22 @@ Configuration file keys and explanation/examples:
 |systemCSS|CSS configuration (see below)|
 |dncCSS|CSS configuration for DNCs (see below)|
 |reportPrint|A container holding the table formats for report/print.html (see below)|
+|reportPrintLayout|The layout to use for tables on the printable report|
+|reportIndexLayout|The layout to use for tables on the index page|
+|dncPrintLayout|The layout to use for tables on the printable DNC cards|
+|showLayout|The layout to use for tables on the View Details pages|
 
 ** multiserverList
 #+BEGIN_EXAMPLE
 [
-  "Display Name",
-  "URL"
+    [
+      "Display Name",
+      "URL"
+    ],
+    [
+      "Display Name 2",
+      "URL 2"
+    ]
 ]
 #+END_EXAMPLE
 
