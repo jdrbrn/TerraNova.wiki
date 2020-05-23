@@ -17,7 +17,10 @@
 
        * Multiserver - Server List - Raw JSON data that is used to create the multiserver toolbar
 
-       * Layout Editor - This allows you to edit the table layouts over the web interface. Please see the layout documentation for more information. New layouts can be created using the button. Layouts are unable to be deleted from here.
+       * Layout Editor - This allows you to edit the table layouts over the web interface. Please see the layout documentation for more information. 
+          * It is recommended that for substantial edits you edit the layout in a proper code editor and paste it back into the web editor as the web editor does not do any formatting and doesn't support inserting tabs.
+          * New layouts can be created using the button. 
+          * Layouts can only be deleted by removing the file and not through the web interface.
 
    * Save Configuration - Saves any changes made to the configuration and reloads the admin page to load them.
 
