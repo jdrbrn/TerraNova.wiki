@@ -19,6 +19,7 @@
 
        * Layout Editor - This allows you to edit the table layouts over the web interface. Please see the layout documentation for more information. 
           * It is recommended that for substantial edits you edit the layout in a proper code editor and paste it back into the web editor as the web editor does not do any formatting and doesn't support inserting tabs.
+          * Select the layout to edit from the dropdown menu.
           * New layouts can be created using the button. 
           * Layouts can only be deleted by removing the file and not through the web interface.
 
