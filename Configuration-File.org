@@ -1,23 +1,22 @@
 Configuration file keys and explanation/examples:
 
-|key|description|
-|---+-----------|
-|TerraNovaVersion|Version of TerraNova that generated the config file|
-|timezone|Timezone for use in determining dates - See [[https://api.rubyonrails.org/classes/ActiveSupport/TimeZone.html][here]] for zones|
-|name|Congregation display name|
-|enableMultiserver|boolean for enabling/disabling multi-server support (see below for example)|
-|multiserverList|Contains arrays of server info, for more information see example below|
-|enableHTTPAuth|boolean for enabling/disabling basic HTTP Authentication|
-|HTTPAuth|Hash containing the login information for HTTP Authentication|
-|enableAdminHTTPAuth|boolean for enabling/disabling basic HTTP Authentication for admin page|
-|adminHTTPAuth|Hash containing the login information for HTTP Authentication for admin page|
-|systemCSS|CSS configuration (see below)|
-|dncCSS|CSS configuration for DNCs (see below)|
-|reportPrint|A container holding the table formats for report/print.html (see below)|
-|reportPrintLayout|The layout to use for tables on the printable report|
-|reportIndexLayout|The layout to use for tables on the index page|
-|dncPrintLayout|The layout to use for tables on the printable DNC cards|
-|showLayout|The layout to use for tables on the View Details pages|
+|key|description|Admin Page Name|
+|---+-----------|---------------|
+|TerraNovaVersion|Version of TerraNova that generated the config file|Version|
+|timezone|Timezone for use in determining dates - See [[https://api.rubyonrails.org/classes/ActiveSupport/TimeZone.html][here]] for zones|Timezone|
+|name|Congregation display name|Congregation Name|
+|enableMultiserver|boolean for enabling/disabling multi-server support (see below for example)|Multiserver -> Enabled|
+|multiserverList|Contains arrays of server info, for more information see example below|Multiserver -> Server List|
+|enableHTTPAuth|boolean for enabling/disabling basic HTTP Authentication|Enable User Account|
+|HTTPAuth|Hash containing the login information for HTTP Authentication|User Account|
+|enableAdminHTTPAuth|boolean for enabling/disabling basic HTTP Authentication for admin page|Enable Admin Account|
+|adminHTTPAuth|Hash containing the login information for HTTP Authentication for admin page|Admin Account|
+|systemCSS|CSS configuration (see below)|Formatting -> General|
+|dncCSS|CSS configuration for DNCs (see below)|Formatting -> DNCs|
+|reportPrintLayout|The layout to use for tables on the printable report|Worksheet Table Layout|
+|reportIndexLayout|The layout to use for tables on the index page|Main Table Layout|
+|dncPrintLayout|The layout to use for tables on the printable DNC cards|DNC Card Layout|
+|showLayout|The layout to use for tables on the View Details pages|Details Page Table Layout|
 
 ** multiserverList
 #+BEGIN_EXAMPLE
@@ -34,30 +33,23 @@ Configuration file keys and explanation/examples:
 #+END_EXAMPLE
 
 ** systemCSS
-|key|description|
-|---+-----------|
-|bodyBG|Hex value for body background|
-|terrWarn|Hex value for indicator on territories that will be overdue soon|
-|terrLate|Hex value for indicator on territories that are overdue|
-|toolbarBG|Hex value for background of the toolbar|
-|thBG|Hex value for table header background|
-|tdBG|Hex value for table row backgrounds|
+|key|description|Admin Page Name|
+|---+-----------|---------------|
+|bodyBG|Hex value for body background|Background|
+|terrWarn|Hex value for indicator on territories that will be overdue soon|Warning Color|
+|terrLate|Hex value for indicator on territories that are overdue|Overdue Color|
+|toolbarBG|Hex value for background of the toolbar|Toolbar Background|
+|thBG|Hex value for table header background|Table Header Background|
+|tdBG|Hex value for table row backgrounds|Table Body Background|
 
 *** Example for name, multiserver, and systemCSS
 [[https://i.imgur.com/jPTXdbW.png]]
 
 ** dncCSS
-|key|description|
-|---+-----------|
-|dncCardWidth|Width of the DNC card for printing|
-|specialDNC|Color to indicate a DNC as being another territory|
+|key|description|Admin Page Name|
+|---+-----------|---------------|
+|dncCardWidth|Width of the DNC card for printing|Card Width|
+|specialDNC|Color to indicate a DNC as being another territory|Special Text Color|
 
 *** dncCSS example
 [[https://i.imgur.com/ewjpxVF.png]]
-
-** reportPrint
-|key|description|
-|---+-----------|
-|terrout|Table for checked out territories|
-|terrin|Table for check in territories|
-|terr|Table for other territories|
