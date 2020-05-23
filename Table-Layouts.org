@@ -43,6 +43,11 @@ For example:
 </body>
 #+END_EXAMPLE
 
+To have an cell define the body tags and don't add any contents
+#+BEGIN_EXAMPLE
+<body><!--Empty Cell--></body>
+#+END_EXAMPLE
+
 ** Other
 Any other tags will create an HTML attribute with the tags name for the header/cell with the attribute being set to the contents of the tag
 
