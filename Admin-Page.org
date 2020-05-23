@@ -13,7 +13,7 @@
 
    * Upload Configuration - After choosing a file this will upload a configuration to replace the current one
 
-   * Configuration Options - Most options should be self explanatory but a few will be documented here:
+   * Configuration Options - Most options should be self explanatory but a few will be documented here. If more information is needed please reference the configuration file page.
 
        * Multiserver - Server List - Raw JSON data that is used to create the multiserver toolbar
 
